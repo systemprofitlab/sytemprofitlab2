@@ -1,52 +1,46 @@
+import tailwindcssAnimate from "tailwindcss-animate";
+
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+export default {
+  darkMode: ["class"],
+  content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
     extend: {
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
       colors: {
-        ink: {
-          950: "#040816",
-          900: "#071022",
-          800: "#0b1730",
-          700: "#13203d",
-        },
-        accent: {
-          cyan: "#67e3ff",
-          blue: "#7da3ff",
-          violet: "#9b7dff",
-        },
-      },
-      boxShadow: {
-        glow: "0 24px 70px rgba(9, 18, 38, 0.45)",
-        card: "0 24px 80px rgba(4, 8, 20, 0.45)",
-      },
-      backgroundImage: {
-        "hero-grid":
-          "linear-gradient(rgba(125,163,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(125,163,255,0.08) 1px, transparent 1px)",
-        "accent-radial":
-          "radial-gradient(circle at top left, rgba(103,227,255,0.18), transparent 28%), radial-gradient(circle at top right, rgba(155,125,255,0.15), transparent 24%)",
-        "button-premium":
-          "linear-gradient(135deg, rgba(103,227,255,0.98), rgba(125,163,255,0.96))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
+        popover: { DEFAULT: "hsl(var(--popover))", foreground: "hsl(var(--popover-foreground))" },
+        primary: { DEFAULT: "hsl(var(--primary))", foreground: "hsl(var(--primary-foreground))" },
+        secondary: { DEFAULT: "hsl(var(--secondary))", foreground: "hsl(var(--secondary-foreground))" },
+        muted: { DEFAULT: "hsl(var(--muted))", foreground: "hsl(var(--muted-foreground))" },
+        accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },
+        destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },
+        "ghl-cyan": "hsl(186 100% 42%)",
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
       },
       keyframes: {
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(18px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
-        "float-slow": {
-          "0%": { transform: "scale(1.02) translateY(0)" },
-          "100%": { transform: "scale(1.05) translateY(-10px)" },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {
-        "fade-up": "fade-up 700ms ease both",
-        "fade-up-delayed": "fade-up 1000ms ease both",
-        "float-slow": "float-slow 10s ease-in-out infinite alternate",
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
       },
     },
   },
-  plugins: [],
+  plugins: [tailwindcssAnimate],
 };

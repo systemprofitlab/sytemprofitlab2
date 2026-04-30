@@ -1,0 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+    --card: 222 44% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 44% 10%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 186 100% 42%;
+    --primary-foreground: 222 47% 7%;
+    --secondary: 222 44% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 44% 14%;
+    --muted-foreground: 215 20% 60%;
+    --accent: 186 100% 42%;
+    --accent-foreground: 222 47% 7%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 186 100% 42%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .ghl-glow {
+    box-shadow:
+      0 0 60px hsl(186 100% 42% / 0.12),
+      0 0 120px hsl(186 100% 42% / 0.06);
+  }
+
+  .text-ghl-cyan {
+    color: hsl(186 100% 42%);
+  }
+
+  .bg-ghl-cyan {
+    background-color: hsl(186 100% 42%);
+  }
+
+  .border-ghl-cyan {
+    border-color: hsl(186 100% 42%);
+  }
+
+  .marquee-track {
+    animation: marquee 35s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
